@@ -1,0 +1,10 @@
+[project]
+name = "mit-mas665-crewai-learning"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "crewai[tools]>=1.2.1",
+    "notebook>=7.4.7",
+]
