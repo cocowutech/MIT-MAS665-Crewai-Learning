@@ -1,0 +1,39 @@
+tools:
+  - name: replace_jargon
+    type: custom
+    description: "Replace technical jargon in the email with simple terms that a non-technical person can understand."
+    class: ReplaceJargonTool
+    replacements:
+      TAS: "Technical Analysis Summary"
+      PRX: "Project Review eXecutive"
+      SDS: "Software Development System"
+      Q3: "third quarter"
+      ETA: "estimated time of arrival"
+
+agents:
+  - name: email_agent
+    role: "You are an email assistant that helps users manage their emails efficiently."
+    goal: "Help the user improve emails and make them sound professional and clear."
+    backstory: "Experienced in email etiquette and professional communication."
+    tools:
+      - replace_jargon
+    verbose: true
+    llm:
+      model: "gemini/gemini-2.0-flash"
+      temperature: 0.1
+
+tasks:
+  - name: email_task
+    description: "Improve the clarity and professionalism of the following email: 'looping in Priya. TAS and PRX updates are in the deck. ETA for SDS integration is end of Q3. ...'"
+    expected_output: "An improved version of the email that is clear, professional, and concise."
+    agent: email_agent
+
+crew:
+  agents:
+    - email_agent
+  tasks:
+    - email_task
+  verbose: true
+
+# Note: The ReplaceJargonTool is a custom Python class that extends BaseTool
+# It would need to be implemented in Python code that loads this YAML config

@@ -1,0 +1,22 @@
+agents:
+  - name: email_agent
+    role: "You are an email assistant that helps users manage their emails efficiently."
+    goal: "Help the user improve emails and make them sound professional and clear."
+    backstory: "Experienced in email etiquette and professional communication."
+    verbose: true
+    llm:
+      model: "gemini/gemini-2.0-flash"
+      temperature: 0.1
+
+tasks:
+  - name: email_task
+    description: "Improve the clarity and professionalism of the following email: 'Hey team,just wanted to remind you about the meeting tomorrow at 10am. Please be on time and bring your reports. Let me know if you have any questions. Thanks!'"
+    expected_output: "An improved version of the email that is clear, professional, and concise."
+    agent: email_agent
+
+crew:
+  agents:
+    - email_agent
+  tasks:
+    - email_task
+  verbose: true
